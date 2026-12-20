@@ -26,6 +26,34 @@ collector       ← Python agent (psutil + docker SDK + paramiko), pid:host + ne
 grafana:10.4    ← dashboard, port 3000, zero manual config needed
 ```
 
+## From host metrics to the dashboard
+
+The collector samples the local host on every cycle. Remote servers contribute another set of measurements when SSH monitoring is configured. Grafana reads the stored time series.
+
+```mermaid
+flowchart TD
+    A["Collector starts"] --> B{"InfluxDB ready?"}
+    B -->|No| C["Wait and retry within the startup limit"]
+    C -->|Limit reached| D["Stop startup"]
+    C -->|Retry| B
+    B -->|Yes| E["Start a collection cycle"]
+    E --> F["Read local CPU, memory, disk and network"]
+    E --> G["Check services, database ports and containers"]
+    E --> H{"Remote hosts configured?"}
+    H -->|Yes| I["Collect remote metrics over SSH"]
+    H -->|No| J["Use local samples only"]
+    F --> K["Assemble time series by host"]
+    G --> K
+    I --> K
+    J --> K
+    K --> L[("InfluxDB metrics")]
+    L --> M["Grafana dashboard"]
+    K --> N["Wait for the next collection interval"]
+    N --> E
+```
+
+The default retention period is seven days. If one host has gaps, check its collection path. If all hosts have gaps, check the shared collector and database.
+
 ## Requirements
 
 - Docker Engine (with Compose plugin or docker-compose standalone)
