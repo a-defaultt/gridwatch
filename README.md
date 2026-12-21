@@ -1,7 +1,20 @@
 # ![gridwatch — Server monitoring](assets/oscilloscope.svg)
 
+[![Collector tests](https://github.com/a-defaultt/gridwatch/actions/workflows/unit-tests.yml/badge.svg?branch=master)](https://github.com/a-defaultt/gridwatch/actions/workflows/unit-tests.yml)
+
 A self-contained Docker stack that monitors a server from inside, stores metrics
 in InfluxDB (7-day retention), and displays a pre-built Grafana dashboard. It can also monitor remote servers via SSH.
+
+<details>
+<summary><strong>What the collector tests cover</strong></summary>
+
+The [unit tests](collector/test_collector.py) supply simulated CPU, memory, process and connection data. They check how the collector builds measurements. Live SSH connectivity and dashboard availability need separate checks.
+
+![Five collector tests passed using simulated inputs.](assets/collector-tests.png)
+
+[Recorded run](https://github.com/a-defaultt/gridwatch/actions/runs/50796977820)
+
+</details>
 
 ## Features
 
