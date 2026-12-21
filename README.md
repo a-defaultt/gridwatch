@@ -1,4 +1,4 @@
-# Server Monitor
+# ![gridwatch — Server monitoring](assets/oscilloscope.svg)
 
 A self-contained Docker stack that monitors a server from inside, stores metrics
 in InfluxDB (7-day retention), and displays a pre-built Grafana dashboard. It can also monitor remote servers via SSH.
