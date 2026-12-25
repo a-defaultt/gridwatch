@@ -87,6 +87,13 @@ EOF
     success ".env created with secure secrets."
 fi
 
+# ── Remote server list ────────────────────────────────────────────────────────
+# Kept out of git. Docker would create a directory here if the file were missing.
+if [[ ! -e remote_servers.json ]]; then
+    echo "[]" > remote_servers.json
+    info "Created an empty remote_servers.json. See remote_servers.json.example."
+fi
+
 # ── Build & Start ─────────────────────────────────────────────────────────────
 info "Building and starting the monitoring stack..."
 

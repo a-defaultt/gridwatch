@@ -93,7 +93,7 @@ That's it. The script:
 
 The collector can monitor remote Linux servers without installing any agents on them. It uses SSH to poll metrics.
 
-1.  **Configure Hosts**: Create a `remote_servers.json` in the project root based on `remote_servers.json.example`.
+1.  **Configure Hosts**: Edit `remote_servers.json` in the project root (`setup.sh` creates an empty one). Use `remote_servers.json.example` as a model. Git ignores this file, so your server addresses stay private.
     ```json
     [
       {
